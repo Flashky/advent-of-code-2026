@@ -2,7 +2,6 @@ package com.adventofcode.flashk.day01;
 
 import module java.base;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Order;
@@ -16,12 +15,10 @@ import com.adventofcode.flashk.common.test.constants.TestFolder;
 import com.adventofcode.flashk.common.test.constants.TestTag;
 import com.adventofcode.flashk.common.test.utils.Input;
 
-import static java.lang.IO.println;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_01)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day01Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_01;
@@ -34,9 +31,10 @@ class Day01Test {
 	void part1SampleTest() {
 
 		// Read input file
-		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
-
-		assertEquals(0L,0L);
+		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+        DustyShed dustyShed = new DustyShed(inputs);
+		long result = dustyShed.solveA();
+		assertEquals(186276L,result);
 		
 	}
 
@@ -48,10 +46,11 @@ class Day01Test {
 	void part1InputTest() {
 
 		// Read input file
-		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		DustyShed dustyShed = new DustyShed(inputs);
+		long result = dustyShed.solveA();
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(11420235L,result);
 
 	}
 
@@ -63,9 +62,10 @@ class Day01Test {
 	void part2SampleTest() {
 
 		// Read input file
-		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
-
-		assertEquals(0L,0L);
+		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		DustyShed dustyShed = new DustyShed(inputs);
+		long result = dustyShed.solveB();
+		assertEquals(193050,result);
 	}
 
 	@Test
@@ -76,10 +76,11 @@ class Day01Test {
 	void part2InputTest() {
 
 		// Read input file
-		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		DustyShed dustyShed = new DustyShed(inputs);
+		long result = dustyShed.solveB();
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(54025476L,result);
 
 	}
 
