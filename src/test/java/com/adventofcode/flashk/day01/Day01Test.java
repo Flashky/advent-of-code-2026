@@ -33,6 +33,7 @@ class Day01Test {
 		// Read input file
 		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
         DustyShed dustyShed = new DustyShed(inputs);
+
 		long result = dustyShed.solveA();
 		assertEquals(186276L,result);
 		
@@ -48,8 +49,8 @@ class Day01Test {
 		// Read input file
 		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		DustyShed dustyShed = new DustyShed(inputs);
-		long result = dustyShed.solveA();
 
+		long result = dustyShed.solveA();
 		assertEquals(11420235L,result);
 
 	}
@@ -64,6 +65,7 @@ class Day01Test {
 		// Read input file
 		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
 		DustyShed dustyShed = new DustyShed(inputs);
+
 		long result = dustyShed.solveB();
 		assertEquals(193050,result);
 	}
@@ -78,8 +80,8 @@ class Day01Test {
 		// Read input file
 		List<Integer> inputs = Input.readIntegerLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		DustyShed dustyShed = new DustyShed(inputs);
-		long result = dustyShed.solveB();
 
+		long result = dustyShed.solveB();
 		assertEquals(54025476L,result);
 
 	}
