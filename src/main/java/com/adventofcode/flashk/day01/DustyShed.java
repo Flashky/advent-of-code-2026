@@ -4,43 +4,38 @@ import module java.base;
 
 public class DustyShed {
 
-    private final Map<Integer, List<Integer>> occurrenceMap = new HashMap<>();
+    private final List<Container> containers = new ArrayList<>();
+    private final Comparator<Container> comparator = Comparator.comparingLong(Container::count);
 
     public DustyShed(List<Integer> identifiers) {
-        // Count each number occurrence
-        Map<Integer, Integer> count = new HashMap<>();
-        identifiers.forEach(id -> count.merge(id, 1, Integer::sum));
-
-        // Multimap of occurrences: key = number of occurrences, value = numbers with that many occurrences
-        for(Map.Entry<Integer, Integer> entry : count.entrySet()) {
-            occurrenceMap.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
+        Map<Integer, Long> counters = identifiers.stream()
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+        for(Map.Entry<Integer,Long> entry : counters.entrySet()) {
+            containers.add(new Container(entry.getKey(), entry.getValue()));
         }
     }
 
     public long solveA() {
+        Queue<Container> containerQueue = new PriorityQueue<>(comparator.reversed());
+        containerQueue.addAll(containers);
 
-        List<Integer> maxValues = occurrenceMap.keySet().stream()
-                .sorted(Collections.reverseOrder())
-                .toList();
+        return calculateResult(containerQueue);
 
-        return calculateResult(maxValues);
     }
 
     public long solveB() {
+        Queue<Container> containerQueue = new PriorityQueue<>(comparator);
+        containerQueue.addAll(containers);
 
-        List<Integer> minValues = occurrenceMap.keySet().stream()
-                .sorted()
-                .toList();
-
-        return calculateResult(minValues);
+        return calculateResult(containerQueue);
     }
 
-    private long calculateResult(List<Integer> topIds) {
-
-        List<Integer> resultIds = new ArrayList<>();
-        topIds.forEach(id -> resultIds.addAll(occurrenceMap.get(id)));
-
-        return resultIds.stream().limit(3).reduce(1, Math::multiplyExact);
-
+    private long calculateResult(Queue<Container> containerQueue) {
+        return Stream.generate(containerQueue::poll)
+                .takeWhile(Objects::nonNull)
+                .limit(3)
+                .map(Container::id)
+                .reduce(1L, Math::multiplyExact);
     }
+
 }
