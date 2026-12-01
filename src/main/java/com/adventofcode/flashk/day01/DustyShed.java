@@ -9,19 +9,11 @@ public class DustyShed {
     public DustyShed(List<Integer> identifiers) {
         // Count each number occurrence
         Map<Integer, Integer> count = new HashMap<>();
-        for(int id : identifiers) {
-            if(count.containsKey(id)) {
-                count.put(id, count.get(id)+1);
-            } else {
-                count.put(id, 1);
-            }
-        }
+        identifiers.forEach(id -> count.merge(id, 1, Integer::sum));
 
-        // Create a map of occurrences, list of numbers that had x number of occurrences
+        // Multimap of occurrences: key = number of occurrences, value = numbers with that many occurrences
         for(Map.Entry<Integer, Integer> entry : count.entrySet()) {
-            int countValue = entry.getValue();
-            occurrenceMap.putIfAbsent(countValue, new ArrayList<>());
-            occurrenceMap.get(countValue).add(entry.getKey());
+            occurrenceMap.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
         }
     }
 
@@ -44,17 +36,11 @@ public class DustyShed {
     }
 
     private long calculateResult(List<Integer> topIds) {
-        long result = 1;
-        int foundItems = 0;
-        for(int value : topIds) {
-            List<Integer> ids = occurrenceMap.get(value);
-            for(Integer id : ids) {
-                if(foundItems < 3) {
-                    foundItems++;
-                    result *= id;
-                }
-            }
-        }
-        return result;
+
+        List<Integer> resultIds = new ArrayList<>();
+        topIds.forEach(id -> resultIds.addAll(occurrenceMap.get(id)));
+
+        return resultIds.stream().limit(3).reduce(1, Math::multiplyExact);
+
     }
 }
