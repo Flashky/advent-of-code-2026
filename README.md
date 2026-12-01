@@ -3,7 +3,7 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/a9c4207304d445b5a6e66c96b5ea07ad)](https://app.codacy.com/gh/Flashky/advent-of-code-2026/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![Codacy Badge](https://app.codacy.com/project/badge/Coverage/a9c4207304d445b5a6e66c96b5ea07ad)](https://app.codacy.com/gh/Flashky/advent-of-code-2026/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
 
-- [Day 1](https://github.com/Flashky/advent-of-code-2026/tree/master/src/main/java/com/adventofcode/flashk/day01)
+- [Day 1 - Dusty Shed](https://github.com/Flashky/advent-of-code-2026/tree/master/src/main/java/com/adventofcode/flashk/day01)
 - [Day 2](https://github.com/Flashky/advent-of-code-2026/tree/master/src/main/java/com/adventofcode/flashk/day02)
 - [Day 3](https://github.com/Flashky/advent-of-code-2026/tree/master/src/main/java/com/adventofcode/flashk/day03)
 - [Day 4](https://github.com/Flashky/advent-of-code-2026/tree/master/src/main/java/com/adventofcode/flashk/day04)
