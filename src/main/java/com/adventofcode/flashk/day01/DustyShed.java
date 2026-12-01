@@ -38,7 +38,7 @@ public class DustyShed {
     private long calculateResult(List<Integer> topIds) {
 
         List<Integer> resultIds = new ArrayList<>();
-        topIds.stream().limit(3).forEach(id -> resultIds.addAll(occurrenceMap.get(id)));
+        topIds.forEach(id -> resultIds.addAll(occurrenceMap.get(id)));
 
         return resultIds.stream().limit(3).reduce(1, Math::multiplyExact);
 
