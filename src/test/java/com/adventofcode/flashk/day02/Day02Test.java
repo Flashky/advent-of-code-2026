@@ -33,8 +33,7 @@ class Day02Test {
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
         FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
-
-		assertEquals(16,fulminatingFarmland.solveA());
+		assertEquals(16, fulminatingFarmland.solveA());
 	}
 
 	@Test
@@ -47,7 +46,7 @@ class Day02Test {
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
-		assertEquals(3268,fulminatingFarmland.solveA());
+		assertEquals(3268, fulminatingFarmland.solveA());
 
 	}
 
@@ -61,8 +60,7 @@ class Day02Test {
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE_2);
 		FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
-
-		assertEquals(32,fulminatingFarmland.solveB());
+		assertEquals(32, fulminatingFarmland.solveB());
 	}
 
 	@Test
@@ -75,8 +73,7 @@ class Day02Test {
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
-
-		assertEquals(5575L,fulminatingFarmland.solveB());
+		assertEquals(5575L, fulminatingFarmland.solveB());
 
 	}
 
