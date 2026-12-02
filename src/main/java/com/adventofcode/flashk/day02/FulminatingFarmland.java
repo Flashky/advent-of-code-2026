@@ -82,7 +82,6 @@ public class FulminatingFarmland {
     }
 
     public long solveA() {
-
         long result = 0;
         char currentWaypoint = RED;
         for (char nextWaypoint : program) {
@@ -93,30 +92,28 @@ public class FulminatingFarmland {
     }
 
     public long solveB() {
+        rearrangeProgram();
+        return solveA();
+    }
 
-        // Cuenta cuantas veces aparece cada caracter en el programa
+    private void rearrangeProgram() {
+        // Count each waypoint occurrence
         Map<Character, Integer> instructionRecountMap = new HashMap<>();
         for (char instruction : program) {
             instructionRecountMap.put(instruction, instructionRecountMap.getOrDefault(instruction, 0) + 1);
         }
 
-        // Restructura el programa
+        // Restructure waypoints by color groups from left to right: [red > violet > blue > green > yellow > orange]
         StringBuilder sb = new StringBuilder();
-        for(int i = 6; i > 0; i--) {
-            int count = instructionRecountMap.getOrDefault(pattern[i%6], 0);
-            if(count > 0) {
-                sb.repeat(pattern[i%6], count);
-            }
+        int maxSteps = pattern.length;
+        for(int i = maxSteps; i > 0; i--) {
+            int count = instructionRecountMap.getOrDefault(pattern[i % maxSteps], 0);
+            sb.repeat(pattern[i % maxSteps], count);
         }
 
-        // Now we can run the program
-        String newProgram = sb.toString();
-        this.program = newProgram.toCharArray();
-
-        return solveA();
+        // Rebuild the program
+        this.program = sb.toString().toCharArray();
     }
-
-
 
 
 }
