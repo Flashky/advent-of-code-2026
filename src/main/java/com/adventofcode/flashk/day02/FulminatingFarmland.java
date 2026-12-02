@@ -13,11 +13,10 @@ public class FulminatingFarmland {
     private final char[] pattern = {RED, ORANGE, YELLOW, GREEN, BLUE, VIOLET};
     private final Map<Character, Map<Character,Integer>> distances = new HashMap<>();
 
-    private char[] program;
-
+    private final String input;
 
     public FulminatingFarmland(String input) {
-        this.program = input.toCharArray();
+        this.input = input;
 
         // Red distance
         Map<Character, Integer> distanceMap = new HashMap<>();
@@ -82,6 +81,14 @@ public class FulminatingFarmland {
     }
 
     public long solveA() {
+        return execute(input.toCharArray());
+    }
+
+    public long solveB() {
+        return execute(rearrangeProgram());
+    }
+
+    private long execute(char[] program) {
         long result = 0;
         char currentWaypoint = RED;
         for (char nextWaypoint : program) {
@@ -91,15 +98,10 @@ public class FulminatingFarmland {
         return result;
     }
 
-    public long solveB() {
-        rearrangeProgram();
-        return solveA();
-    }
-
-    private void rearrangeProgram() {
+    private char[] rearrangeProgram() {
         // Count each waypoint occurrence
         Map<Character, Integer> instructionRecountMap = new HashMap<>();
-        for (char instruction : program) {
+        for (char instruction : input.toCharArray()) {
             instructionRecountMap.put(instruction, instructionRecountMap.getOrDefault(instruction, 0) + 1);
         }
 
@@ -112,7 +114,7 @@ public class FulminatingFarmland {
         }
 
         // Rebuild the program
-        this.program = sb.toString().toCharArray();
+        return sb.toString().toCharArray();
     }
 
 
