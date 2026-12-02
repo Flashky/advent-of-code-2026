@@ -2,7 +2,6 @@ package com.adventofcode.flashk.day02;
 
 import module java.base;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Order;
@@ -16,12 +15,10 @@ import com.adventofcode.flashk.common.test.constants.TestFolder;
 import com.adventofcode.flashk.common.test.constants.TestTag;
 import com.adventofcode.flashk.common.test.utils.Input;
 
-import static java.lang.IO.println;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_02)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day02Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_02;
@@ -35,8 +32,8 @@ class Day02Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
-
-		assertEquals(0L,0L);
+        FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
+		assertEquals(16, fulminatingFarmland.solveA());
 	}
 
 	@Test
@@ -48,9 +45,8 @@ class Day02Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
-
-		println("Solution: ");
-		assertEquals(0L,0L);
+		FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
+		assertEquals(3268, fulminatingFarmland.solveA());
 
 	}
 
@@ -62,9 +58,9 @@ class Day02Test {
 	void part2SampleTest() {
 
 		// Read input file
-		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
-
-		assertEquals(0L,0L);
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE_2);
+		FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
+		assertEquals(32, fulminatingFarmland.solveB());
 	}
 
 	@Test
@@ -76,9 +72,8 @@ class Day02Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
-
-		println("Solution: ");
-		assertEquals(0L,0L);
+		FulminatingFarmland fulminatingFarmland = new FulminatingFarmland(inputs.getFirst());
+		assertEquals(5575L, fulminatingFarmland.solveB());
 
 	}
 
