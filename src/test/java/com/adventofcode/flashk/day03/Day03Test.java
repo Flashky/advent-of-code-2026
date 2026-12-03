@@ -117,7 +117,7 @@ class Day03Test {
 
 	@ParameterizedTest
 	@Order(7)
-	@Tag(TestTag.PART_1)
+	@Tag(TestTag.PART_2)
 	@Tag(TestTag.SAMPLE)
 	@DisplayName("Part 2 - Sample (1 square)")
 	@ValueSource(strings = {"sample_1a.txt","sample_1e_p2.txt","sample_1f_p2.txt","sample_1g_p2.txt"})
@@ -132,7 +132,7 @@ class Day03Test {
 
 	@ParameterizedTest
 	@Order(8)
-	@Tag(TestTag.PART_1)
+	@Tag(TestTag.PART_2)
 	@Tag(TestTag.SAMPLE)
 	@DisplayName("Part 2 - Sample (6 squares)")
 	@ValueSource(strings = {"sample_5.txt"})
