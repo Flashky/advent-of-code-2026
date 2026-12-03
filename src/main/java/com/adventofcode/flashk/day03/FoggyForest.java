@@ -42,7 +42,6 @@ public class FoggyForest {
         Queue<Vector2> remainingTrees = new LinkedList<>(trees);
         while(!remainingTrees.isEmpty()) {
             Vector2 tree = remainingTrees.poll();
-            // First count normal squares, then rotated squares
             result += countSquares(tree);
             result += countRotatedSquares(tree);
         }
