@@ -109,7 +109,7 @@ class Day03Test {
 	void part2SampleTest() {
 
 		// Read input file
-		char[][] input = Input.read2DCharArray(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		char[][] input = Input.read2DCharArray(INPUT_FOLDER, "sample_196.txt");
 		FoggyForest foggyForest = new FoggyForest(input);
 
 		assertEquals(196L,foggyForest.solveB());
@@ -156,8 +156,7 @@ class Day03Test {
 		char[][] input = Input.read2DCharArray(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		FoggyForest foggyForest = new FoggyForest(input);
 
-		println("Solution: "+foggyForest.solveB());
-		assertEquals(0L,0L);
+		assertEquals(1103L,foggyForest.solveB());
 
 	}
 
