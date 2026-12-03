@@ -77,6 +77,7 @@ public class FoggyForest {
                 count++;
             }
         }
+        
         return count;
     }
 
@@ -107,30 +108,18 @@ public class FoggyForest {
         int yDeltaKnight = xDelta; // Move down
 
         // First "knight" movement, from tree start:
-        Vector2 newPos = new Vector2(treeStart);
-        newPos.transformX(xDeltaKnight);
-        newPos.transformY(yDeltaKnight);
-
-        if((newPos.getX() < 0) || newPos.getY() >= rows){
-            return false;
-        }
-
-        if(map[newPos.getY()][newPos.getX()] == EMPTY) {
-            return false;
-        }
-
-        // Second "knight" movement, from candidate:
-        newPos = new Vector2(treeCandidate);
-        newPos.transformX(xDeltaKnight);
-        newPos.transformY(yDeltaKnight);
-
-        if((newPos.getX() < 0) || newPos.getY() >= rows){
-            return false;
-        }
-
-        return map[newPos.getY()][newPos.getX()] == TREE;
+        return isValidPosition(treeStart, xDeltaKnight, yDeltaKnight) &&
+                isValidPosition(treeCandidate, xDeltaKnight, yDeltaKnight);
 
     }
 
+    private boolean isValidPosition(Vector2 start, int xDelta, int yDelta) {
+        Vector2 newPos = new Vector2(start);
+        newPos.transformX(xDelta);
+        newPos.transformY(yDelta);
 
+        return (newPos.getX() >= 0) && (newPos.getY() >= 0)
+                && (newPos.getY() < rows) && (newPos.getX() < cols)
+                && (map[newPos.getY()][newPos.getX()] == TREE);
+    }
 }
