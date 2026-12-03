@@ -1,7 +1,5 @@
 package com.adventofcode.flashk.day03;
 
-import static java.lang.IO.println;
-
 import module java.base;
 import com.adventofcode.flashk.common.Vector2;
 
@@ -73,10 +71,6 @@ public class FoggyForest {
                 .filter(otherTree -> otherTree.getX() > pos.getX())
                 .filter(otherTree -> otherTree.getY() > pos.getY())
                 .toList();
-
-        int result = 0;
-        int startCol = pos.getX();
-        int startRow = pos.getY();
 
         for(Vector2 treeCandidate : treeCandidates) {
             if(hasRotatedSquare(pos, treeCandidate)) {
