@@ -43,7 +43,7 @@ public class FoggyForest {
         while(!remainingTrees.isEmpty()) {
             Vector2 tree = remainingTrees.poll();
             result += countSquares(tree);
-            result += countRotatedSquares(tree);
+            result += countRotatedSquares(tree, remainingTrees);
         }
         return result;
     }
@@ -63,11 +63,11 @@ public class FoggyForest {
 
     }
 
-    private long countRotatedSquares(Vector2 pos) {
+    private long countRotatedSquares(Vector2 pos, Queue<Vector2> remainingTrees) {
         long count = 0;
 
         // Search for candidates, we look for candidates only on the lower-right quadrant.
-        List<Vector2> treeCandidates = trees.stream()
+        List<Vector2> treeCandidates = remainingTrees.stream()
                 .filter(otherTree -> otherTree != pos)
                 .filter(otherTree -> otherTree.getX() > pos.getX())
                 .filter(otherTree -> otherTree.getY() > pos.getY())
