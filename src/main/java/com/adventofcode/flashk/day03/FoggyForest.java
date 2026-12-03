@@ -46,7 +46,6 @@ public class FoggyForest {
         return result;
     }
 
-
     private long countSquares(Vector2 pos) {
         long count = 0;
         int startCol = pos.getX();
@@ -77,7 +76,7 @@ public class FoggyForest {
                 count++;
             }
         }
-        
+
         return count;
     }
 
@@ -99,15 +98,12 @@ public class FoggyForest {
     }
 
     private boolean hasRotatedSquare(Vector2 treeStart, Vector2 treeCandidate) {
-        // Calculate the movement distance. Both values will be always positive.
-        int xDelta = treeCandidate.getX() - treeStart.getX();
-        int yDelta = treeCandidate.getY() - treeStart.getY();
+        // Calculate movement deltas
+        int xDeltaKnight = -(treeCandidate.getY() - treeStart.getY()); // Move to the left
+        int yDeltaKnight = treeCandidate.getX() - treeStart.getX(); // Move down
 
-        // Two parallel knight-like moves
-        int xDeltaKnight = -yDelta; // Move to the left
-        int yDeltaKnight = xDelta; // Move down
-
-        // First "knight" movement, from tree start:
+        // Calculate two new positions like parallel knight movements from the start and candidate trees
+        // If both movements end up on a valid tree position, then we have a rotated square
         return isValidPosition(treeStart, xDeltaKnight, yDeltaKnight) &&
                 isValidPosition(treeCandidate, xDeltaKnight, yDeltaKnight);
 
