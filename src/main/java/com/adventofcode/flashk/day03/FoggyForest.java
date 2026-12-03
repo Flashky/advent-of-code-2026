@@ -29,8 +29,9 @@ public class FoggyForest {
 
     public long solveA() {
         long result = 0;
-        for(Vector2 tree : trees) {
-            result += countSquares(tree);
+        Queue<Vector2> remainingTrees = new LinkedList<>(trees);
+        while(!remainingTrees.isEmpty()) {
+            result += countSquares(remainingTrees.poll());
         }
 
         return result;
@@ -38,7 +39,9 @@ public class FoggyForest {
     public long solveB() {
 
         long result = 0;
-        for(Vector2 tree : trees) {
+        Queue<Vector2> remainingTrees = new LinkedList<>(trees);
+        while(!remainingTrees.isEmpty()) {
+            Vector2 tree = remainingTrees.poll();
             // First count normal squares, then rotated squares
             result += countSquares(tree);
             result += countRotatedSquares(tree);
