@@ -47,7 +47,7 @@ public class PerilousPier {
 
         long result = Long.MAX_VALUE;
         if(barcode[barcodeIndex] != UNKNOWN) {
-            return Math.min(result, shortestPattern(barcode, instructions + barcode[barcodeIndex], barcodeIndex+1));
+            return shortestPattern(barcode, instructions + barcode[barcodeIndex], barcodeIndex+1);
         } else {
             for(char instruction : pattern) {
                 result = Math.min(result, shortestPattern(barcode, instructions + instruction, barcodeIndex + 1));
