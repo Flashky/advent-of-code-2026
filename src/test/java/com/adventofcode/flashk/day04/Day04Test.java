@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_04)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day04Test  {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_04;
@@ -35,8 +34,65 @@ class Day04Test  {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+    	PerilousPier perilousPier = new PerilousPier(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals(16L, perilousPier.solveA());
+	}
+
+	@Test
+	@Order(1)
+	@Tag(TestTag.PART_1)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName("Part 1 - Sample (rgbrgbrgbr)")
+	void part1Sample1Test() {
+
+		// Read input file
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		PerilousPier perilousPier = new PerilousPier(List.of(inputs.getFirst()));
+
+		assertEquals(3L, perilousPier.solveA());
+	}
+
+	@Test
+	@Order(1)
+	@Tag(TestTag.PART_1)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName("Part 1 - Sample (?rv)")
+	void part1Sample2Test() {
+
+		// Read input file
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		PerilousPier perilousPier = new PerilousPier(List.of(inputs.get(1)));
+
+		assertEquals(2L, perilousPier.solveA());
+	}
+
+	@Test
+	@Order(1)
+	@Tag(TestTag.PART_1)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName("Part 1 - Sample (o??v???y)")
+	void part1Sample3Test() {
+
+		// Read input file
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		PerilousPier perilousPier = new PerilousPier(List.of(inputs.get(2)));
+
+		assertEquals(5L, perilousPier.solveA());
+	}
+
+	@Test
+	@Order(1)
+	@Tag(TestTag.PART_1)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName("Part 1 - Sample (??bg?v??)")
+	void part1Sample4Test() {
+
+		// Read input file
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		PerilousPier perilousPier = new PerilousPier(List.of(inputs.get(3)));
+
+		assertEquals(4L, perilousPier.solveA());
 	}
 
 	@Test
@@ -48,9 +104,9 @@ class Day04Test  {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		PerilousPier perilousPier = new PerilousPier(inputs);
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(8029L,perilousPier.solveA());
 
 	}
 
@@ -62,9 +118,9 @@ class Day04Test  {
 	void part2SampleTest() {
 
 		// Read input file
-		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
-
-		assertEquals(0L,0L);
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE_2);
+		PerilousPier perilousPier = new PerilousPier(inputs);
+		assertEquals(16L,perilousPier.solveB());
 	}
 
 	@Test
