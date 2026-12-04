@@ -23,7 +23,7 @@ public class PerilousPier {
     }
 
     public long solveA() {
-        return barcodes.stream().map(this::shortestPattern).reduce(0L, Long::sum);
+        return barcodes.stream().mapToLong(this::shortestPattern).sum();
     }
 
     public long solveB() {
