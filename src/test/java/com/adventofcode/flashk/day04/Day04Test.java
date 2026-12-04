@@ -132,8 +132,9 @@ class Day04Test  {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		PerilousPier perilousPier = new PerilousPier(inputs);
 
-		println("Solution: ");
+		println("Solution: "+perilousPier.solveB());
 		assertEquals(0L,0L);
 
 	}
