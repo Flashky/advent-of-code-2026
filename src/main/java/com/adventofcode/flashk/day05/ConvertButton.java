@@ -1,7 +1,5 @@
 package com.adventofcode.flashk.day05;
 
-import module java.base;
-
 public class ConvertButton implements Button {
 
     private final String startValue;

@@ -1,7 +1,5 @@
 package com.adventofcode.flashk.day05;
 
-import module java.base;
-
 public class DivideButton implements Button {
 
     private final long value;

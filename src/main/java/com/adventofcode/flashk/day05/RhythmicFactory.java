@@ -3,7 +3,6 @@ package com.adventofcode.flashk.day05;
 import static java.lang.IO.println;
 
 import module java.base;
-import org.apache.commons.collections4.CollectionUtils;
 
 public class RhythmicFactory {
 
@@ -47,12 +46,6 @@ public class RhythmicFactory {
         return distinctNumbers.stream().mapToLong(Long::longValue).sum();
     }
 
-    public long solveB() {
-
-
-        return 0;
-    }
-
     private Set<Long> press(int numberOfPresses, long currentValue) {
 
         if(numberOfPresses == MAX_BUTTON_PRESSES) {
@@ -69,4 +62,34 @@ public class RhythmicFactory {
 
         return distinctNumbers;
     }
+
+    public long solveB() {
+
+        Set<Long> foundNumbers = new HashSet<>();
+        foundNumbers.add(0L);
+
+        Queue<MicrowaveState> microwaveStates = new ArrayDeque<>(nextButtons(0L));
+
+        while(!microwaveStates.isEmpty()) {
+
+            // Generate the next possible microwave status
+            MicrowaveState nextState = microwaveStates.poll();
+            Button nextButton = nextState.nextButton();
+            long nextValue = nextButton.press(nextState.initialValue());
+
+            if(!foundNumbers.contains(nextValue)) {
+                // Anytime a new number is found, add all buttons to the queue, as there is a new path over there
+                foundNumbers.add(nextValue);
+                microwaveStates.addAll(nextButtons(nextValue));
+            }
+        }
+
+        return foundNumbers.stream().mapToLong(Long::longValue).sum();
+
+    }
+
+    private List<MicrowaveState> nextButtons(long nextValue) {
+        return buttons.stream().map(nextButton -> new MicrowaveState(nextValue, nextButton)).toList();
+    }
+
 }

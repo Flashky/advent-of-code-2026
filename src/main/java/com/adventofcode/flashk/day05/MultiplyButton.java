@@ -1,9 +1,5 @@
 package com.adventofcode.flashk.day05;
 
-import static java.lang.IO.println;
-
-import module java.base;
-
 public class MultiplyButton implements Button {
 
     private final long value;
@@ -14,7 +10,8 @@ public class MultiplyButton implements Button {
 
     @Override
     public long press(long currentValue) {
-        return currentValue * value;
+        long result = currentValue * value;
+        return result <= 9999 ? result : currentValue;
     }
 
 

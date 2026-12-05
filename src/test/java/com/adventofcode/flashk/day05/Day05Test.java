@@ -77,9 +77,9 @@ class Day05Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		RhythmicFactory rhythmicFactory = new RhythmicFactory(inputs.getFirst());
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(40676585L,rhythmicFactory.solveB());
 
 	}
 
