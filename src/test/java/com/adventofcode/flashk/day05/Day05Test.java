@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_05)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day05Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_05;
@@ -35,8 +34,9 @@ class Day05Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		RhythmicFactory rhythmicFactory = new RhythmicFactory(inputs.getFirst());
 
-		assertEquals(0L,0L);
+		assertEquals(4268L,rhythmicFactory.solveA());
 	}
 
 	@Test
@@ -48,9 +48,9 @@ class Day05Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		RhythmicFactory rhythmicFactory = new RhythmicFactory(inputs.getFirst());
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(23672L, rhythmicFactory.solveA());
 
 	}
 
@@ -63,8 +63,9 @@ class Day05Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		RhythmicFactory rhythmicFactory = new RhythmicFactory(inputs.getFirst());
 
-		assertEquals(0L,0L);
+		assertEquals(35332647L, rhythmicFactory.solveB());
 	}
 
 	@Test
@@ -76,9 +77,9 @@ class Day05Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		RhythmicFactory rhythmicFactory = new RhythmicFactory(inputs.getFirst());
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(40676585L,rhythmicFactory.solveB());
 
 	}
 
