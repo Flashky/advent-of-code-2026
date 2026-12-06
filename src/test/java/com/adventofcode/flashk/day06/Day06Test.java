@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_06)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day06Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_06;
@@ -35,8 +34,11 @@ class Day06Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		ObscuredAirfield obscuredAirfield = new ObscuredAirfield(inputs);
+		ObscuredAirfieldJGraphT obscuredAirfieldJGraphT = new ObscuredAirfieldJGraphT(inputs);
+		obscuredAirfieldJGraphT.paint();
 
-		assertEquals(0L,0L);
+		assertEquals(6L,obscuredAirfield.solveA());
 	}
 
 	@Test
@@ -48,9 +50,9 @@ class Day06Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		ObscuredAirfield obscuredAirfield = new ObscuredAirfield(inputs);
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(1249L,obscuredAirfield.solveA());
 
 	}
 
@@ -63,6 +65,7 @@ class Day06Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		ObscuredAirfield obscuredAirfield = new ObscuredAirfield(inputs);
 
 		assertEquals(0L,0L);
 	}
@@ -76,6 +79,7 @@ class Day06Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		ObscuredAirfield obscuredAirfield = new ObscuredAirfield(inputs);
 
 		println("Solution: ");
 		assertEquals(0L,0L);
