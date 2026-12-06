@@ -28,6 +28,8 @@ public class PerilousPier {
 
     public long solveB() {
         String barcode = String.join(StringUtils.EMPTY, barcodes);
+        return shortestPattern(barcode);
+        /*
         List<Character> characters = barcode.chars().mapToObj(c -> (char)c).toList();
 
         List<Character> instructions = new ArrayList<>();
@@ -60,7 +62,7 @@ public class PerilousPier {
 
         }
 
-        return sectionSize;
+        return sectionSize;*/
     }
 
     private boolean sectionMatchesPattern(List<Character> section, List<Character> pattern) {
