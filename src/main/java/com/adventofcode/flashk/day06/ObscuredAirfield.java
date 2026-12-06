@@ -1,12 +1,7 @@
 package com.adventofcode.flashk.day06;
 
-import static java.lang.IO.println;
 
 import module java.base;
-import org.jgrapht.Graph;
-import org.jgrapht.graph.DefaultEdge;
-import org.jgrapht.graph.SimpleGraph;
-import org.jgrapht.nio.dot.DOTExporter;
 
 public class ObscuredAirfield {
 
@@ -43,6 +38,11 @@ public class ObscuredAirfield {
             }
         }
         return Long.parseLong(adjacencyMap.keySet().stream().toList().getFirst());
+    }
+
+    public long solveB() {
+        // Primer paso del algoritmo sería hacer Dijkstra desde el punto X a todos los demás.
+        return 0;
     }
 
     private void removeVertex(String id) {

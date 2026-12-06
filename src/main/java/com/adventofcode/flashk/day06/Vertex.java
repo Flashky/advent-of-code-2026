@@ -1,17 +1,18 @@
 package com.adventofcode.flashk.day06;
 
 import module java.base;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 
 @Getter
+@Setter
+@EqualsAndHashCode
 public class Vertex implements Comparable<Vertex> {
 
     private final String id;
-
-    @Setter
-    private int degree;
+    private long distance = Long.MAX_VALUE;
 
     public Vertex(String id) {
         this.id = id;
@@ -19,7 +20,7 @@ public class Vertex implements Comparable<Vertex> {
 
     @Override
     public int compareTo(@NotNull Vertex o) {
-        return Integer.compare(degree, o.degree);
+        return Long.compare(distance, o.distance);
     }
 }
 
