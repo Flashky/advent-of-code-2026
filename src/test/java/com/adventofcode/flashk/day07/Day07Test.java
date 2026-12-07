@@ -77,11 +77,18 @@ class Day07Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		LavaFlowsInputAnalysis analysis = new LavaFlowsInputAnalysis(inputs);
 		LavaFlows lavaFlows = new LavaFlows(inputs);
 
 		println("Solution: "+lavaFlows.solveB());
 		assertEquals(0L,0L);
 
+	}
+
+	@Test
+	void inputAnalysis() {
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		LavaFlowsInputAnalysis analysis = new LavaFlowsInputAnalysis(inputs);
 	}
 
 }

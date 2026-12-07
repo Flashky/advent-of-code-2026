@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Getter
+@Setter
 public class Location {
 
     private final String id;
@@ -15,6 +16,8 @@ public class Location {
     private Vector2 pos;
     private final Vector2 relativePos;
     private final List<String> childs = new ArrayList<>();
+    @Setter
+    private boolean visited = false;
 
     public Location(String id) {
         this.id = id;
