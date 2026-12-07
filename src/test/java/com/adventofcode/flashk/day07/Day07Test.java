@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_07)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day07Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_07;
@@ -36,8 +35,9 @@ class Day07Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		LavaFlows lavaFlows = new LavaFlows(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals("10185,13797",lavaFlows.solveA());
 	}
 
 	@Test
@@ -49,9 +49,9 @@ class Day07Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		LavaFlows lavaFlows = new LavaFlows(inputs);
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals("11866,13526",lavaFlows.solveA());
 
 	}
 
@@ -77,8 +77,9 @@ class Day07Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		LavaFlows lavaFlows = new LavaFlows(inputs);
 
-		println("Solution: ");
+		println("Solution: "+lavaFlows.solveB());
 		assertEquals(0L,0L);
 
 	}
