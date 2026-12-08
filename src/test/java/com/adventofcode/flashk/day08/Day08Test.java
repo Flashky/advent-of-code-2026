@@ -63,8 +63,9 @@ class Day08Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		WordPass wordPass = new WordPass(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals("edebcaac",wordPass.solveB());
 	}
 
 	@Test
@@ -76,8 +77,9 @@ class Day08Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		WordPass wordPass = new WordPass(inputs);
 
-		println("Solution: ");
+		println("Solution: " + wordPass.solveB());
 		assertEquals(0L,0L);
 
 	}

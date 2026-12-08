@@ -28,7 +28,7 @@ public class WordPass {
     }
 
     public String solveA() {
-        String extendedSeed = seed;
+        StringBuilder extendedSeed = new StringBuilder(seed);
         int minimumLength = passwordStart + passwordLength;
 
         // Extension algorithm
@@ -38,13 +38,40 @@ public class WordPass {
             int extensionSize = copyStartIndex + step;
             String extension = extendedSeed.substring(copyStartIndex, extensionSize);
             String reversedExtension = StringUtils.reverse(extension);
-            extendedSeed += reversedExtension;
+            extendedSeed.append(reversedExtension);
             step++;
         }
 
+        // Solution calculation
         int solutionStart = passwordStart - 1;
         int solutionEnd = solutionStart + passwordLength;
-        String solution = extendedSeed.substring(solutionStart, solutionEnd);
-        return solution;
+        return extendedSeed.substring(solutionStart, solutionEnd);
     }
+
+    public String solveB() {
+        long updatedPasswordStart = 100000000000000L + passwordStart;
+
+        StringBuilder extendedSeed = new StringBuilder(seed);
+        long minimumLength = updatedPasswordStart + passwordLength;
+
+        int step = 1;
+        while(extendedSeed.length() < minimumLength) {
+            int copyStartIndex = step - 1;
+            int extensionSize = copyStartIndex + step;
+            String extension = extendedSeed.substring(copyStartIndex, extensionSize);
+            String reversedExtension = StringUtils.reverse(extension);
+            extendedSeed.append(reversedExtension);
+            step++;
+            if(step == 300) {
+                println(extendedSeed);
+                println();
+                break;
+            }
+        }
+        return "";
+    }
+
+
+
+
 }
