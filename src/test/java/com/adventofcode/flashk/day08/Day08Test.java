@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_08)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day08Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_08;
@@ -35,8 +34,9 @@ class Day08Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		WordPass wordPass = new WordPass(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals("dceacbed",wordPass.solveA());
 	}
 
 	@Test
@@ -48,9 +48,9 @@ class Day08Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		WordPass wordPass = new WordPass(inputs);
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals("nhkbmvwmdwkbmdnh",wordPass.solveA());
 
 	}
 
