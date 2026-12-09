@@ -95,11 +95,25 @@ class Day09Test {
 		char[][] inputs = Input.read2DCharArray(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
 		PeacefulParlor peacefulParlor = new PeacefulParlor(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals(662985L,peacefulParlor.solveB());
 	}
 
 	@Test
 	@Order(6)
+	@Tag(TestTag.PART_2)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName("Part 2 - Sample (larger)")
+	void part2SampleLargerTest() {
+
+		// Read input file
+		char[][] inputs = Input.read2DCharArray(INPUT_FOLDER, "sample_larger.txt");
+		PeacefulParlor peacefulParlor = new PeacefulParlor(inputs);
+
+		assertEquals(2663193L,peacefulParlor.solveB());
+	}
+
+	@Test
+	@Order(7)
 	@Tag(TestTag.PART_2)
 	@Tag(TestTag.INPUT)
 	@DisplayName(TestDisplayName.PART_2_INPUT)
@@ -109,7 +123,7 @@ class Day09Test {
 		char[][] inputs = Input.read2DCharArray(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		PeacefulParlor peacefulParlor = new PeacefulParlor(inputs);
 
-		println("Solution: ");
+		println("Solution: "+peacefulParlor.solveB());
 		assertEquals(0L,0L);
 
 	}

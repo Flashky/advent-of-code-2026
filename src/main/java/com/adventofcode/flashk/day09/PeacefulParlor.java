@@ -1,6 +1,7 @@
 package com.adventofcode.flashk.day09;
 
 import module java.base;
+import com.adventofcode.flashk.common.Vector2;
 import org.apache.commons.collections4.CollectionUtils;
 
 public class PeacefulParlor {
@@ -163,13 +164,38 @@ public class PeacefulParlor {
         // 1. Para cada tile dañado, obtener los candidatos posibles usando getCandidates(row, col)
         // 2. Aplicar backtracking para probar cada candidato y ver si se puede formar un bucle cerrado que conecte todos los tiles dañados.
 
-        // Necesitaré por tanto:
-        // 1. Adaptar el algoritmo de la parte 1 para que pueda probar cada candidato
-        // 2. Crear una función que verifique si hay un bucle cerrado.
+        // Diviendo el problema en dos partes:
+        // 1. Necesito una función que verifique si hay un bucle cerrado en el mapa actual.
+        // 2. Necesito una función que pruebe cada candidato para cada tile dañado y verifique si se puede formar un bucle cerrado.
+        // 3. Una función para escoger el punto de inicio.
+
+        Set<Vector2> damagedPositions = findDamagedPositions();
+
+        // Análisis de input:
+        // - 17 elementos en el sample.
+        // - 32 elementos en el sample larger.
+        // - 1932 elementos en el input.
+
+        // En el peor de los casos, cada elemento tendría que comprobar 6 candidatos, lo que nos daría un total de 6^1932 combinaciones posibles.
+        // Sin embargo, es posible que muchas veces haya únicamente 2-3 candidatos, reduciendo el número de combinaciones.
+        // Aún así, el número de combinaciones puede que sea demasiado grande para un algoritmo de backtracking simple.
 
         // La función solución sigue siendo exactamente la misma
         return calculateTotalPrintTime();
     }
+
+    private Set<Vector2> findDamagedPositions() {
+        Set<Vector2> damagedPositions = new HashSet<>();
+        for(int row = 0; row < rows; row++) {
+            for(int col = 0; col < cols; col++) {
+                if(map[row][col] == DAMAGED) {
+                    damagedPositions.add(new Vector2(col, row));
+                }
+            }
+        }
+        return damagedPositions;
+    }
+
     private void deduce() {
 
         boolean mapHasModified;
