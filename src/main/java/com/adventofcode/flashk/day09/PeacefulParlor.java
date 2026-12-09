@@ -1,9 +1,6 @@
 package com.adventofcode.flashk.day09;
 
-import static java.lang.IO.println;
-
 import module java.base;
-import com.adventofcode.flashk.common.Vector2;
 import org.apache.commons.collections4.CollectionUtils;
 
 public class PeacefulParlor {
@@ -16,18 +13,6 @@ public class PeacefulParlor {
     private static final char CORNER_BELOW_TO_LEFT_TRACE = '7';
     private static final char CORNER_ABOVE_TO_RIGHT_TRACE = 'L';
     private static final char CORNER_ABOVE_TO_LEFT_TRACE = 'J';
-
-    /*private final Set<Character> leftSideTraces = Set.of(HORIZONTAL_TRACE, CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE);
-    private final Set<Character> rightSideTraces = Set.of(HORIZONTAL_TRACE, CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
-    private final Set<Character> topSideTraces = Set.of(VERTICAL_TRACE, CORNER_ABOVE_TO_LEFT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
-    private final Set<Character> bottomSideTraces = Set.of(VERTICAL_TRACE, CORNER_BELOW_TO_LEFT_TRACE, CORNER_BELOW_TO_RIGHT_TRACE);
-
-
-    private final Set<Character> cornerTraces = Set.of(CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE,
-            CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
-
-    private final Map<Character,Set<Vector2>> tracesDirections = new HashMap<>();
-*/
 
     private final Map<Character, Map<Character, Set<Character>>> leftRightMap = new HashMap<>();
     private final Map<Character, Map<Character, Set<Character>>> topBottomMap = new HashMap<>();
@@ -166,6 +151,25 @@ public class PeacefulParlor {
         return calculateTotalPrintTime();
     }
 
+    public long solveB() {
+        // Para resolver la parte 2 del problema, habría que partir de la solución de la parte 1.
+        deduce();
+
+        // Ahora habría que buscar los caminos de cada tile dañado y ver si hay un camino que conecte todos los tiles dañados
+        // en un bucle cerrado.
+
+        // En cada una de las casillas restantes, hay una y solo una posible solución válida entre: [F,7,L,J,|,-].
+        // Posible algoritmo de backtracking:
+        // 1. Para cada tile dañado, obtener los candidatos posibles usando getCandidates(row, col)
+        // 2. Aplicar backtracking para probar cada candidato y ver si se puede formar un bucle cerrado que conecte todos los tiles dañados.
+
+        // Necesitaré por tanto:
+        // 1. Adaptar el algoritmo de la parte 1 para que pueda probar cada candidato
+        // 2. Crear una función que verifique si hay un bucle cerrado.
+
+        // La función solución sigue siendo exactamente la misma
+        return calculateTotalPrintTime();
+    }
     private void deduce() {
 
         boolean mapHasModified;
@@ -182,7 +186,6 @@ public class PeacefulParlor {
                             mapHasModified = true;
                         }
                     }
-
                 }
             }
 
@@ -205,8 +208,8 @@ public class PeacefulParlor {
         Set<Character> leftRightCandidates = leftRightMap.get(leftSearch).getOrDefault(rightSearch, Collections.emptySet());
         Set<Character> topBottomCandidates = topBottomMap.get(topSearch).getOrDefault(bottomSearch, Collections.emptySet());
 
-        Set<Character> intersection = CollectionUtils.intersection(leftRightCandidates, topBottomCandidates).stream().collect(Collectors.toSet());
-        return intersection;
+        return new HashSet<>(CollectionUtils.intersection(leftRightCandidates, topBottomCandidates));
+
 
     }
 
@@ -227,25 +230,6 @@ public class PeacefulParlor {
         long tilePrintTime = tilePrintTimes.get(map[row][col]);
         long positionFactor = 1L + row + (1000L *col);
         return positionFactor * tilePrintTime;
-    }
-
-    /*
-    private Set<Vector2> getAdjacentTiles(int row, int col) {
-        Set<Vector2> adjacentTiles = new HashSet<>();
-
-        Vector2 position = new Vector2(col, row);
-        for(Vector2 direction : directions) {
-            Vector2 nextPos = Vector2.transform(position, direction);
-            if(isInbounds(nextPos) && map[nextPos.getY()][nextPos.getX()] != OBSTRUCTION){
-                adjacentTiles.add(nextPos);
-            }
-        }
-
-        return adjacentTiles;
-    }*/
-
-    private boolean isInbounds(Vector2 pos) {
-        return (pos.getY() >= 0 && pos.getY() < rows && pos.getX() >= 0 && pos.getX() < cols);
     }
 
     private boolean isInbounds(int row, int col) {
