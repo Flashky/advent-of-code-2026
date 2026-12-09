@@ -1,6 +1,7 @@
 package com.adventofcode.flashk.day09;
 
 import module java.base;
+import com.adventofcode.flashk.common.Array2DUtil;
 import com.adventofcode.flashk.common.Vector2;
 import org.apache.commons.collections4.CollectionUtils;
 
@@ -22,6 +23,7 @@ public class PeacefulParlor {
     private final int rows;
     private final int cols;
     private final Map<Character,Integer> tilePrintTimes = new HashMap<>();
+    private Vector2 start;
 
     public PeacefulParlor(char[][] input) {
         // Map
@@ -36,6 +38,14 @@ public class PeacefulParlor {
         this.tilePrintTimes.put(CORNER_BELOW_TO_LEFT_TRACE, 7);
         this.tilePrintTimes.put(CORNER_ABOVE_TO_RIGHT_TRACE, 11);
         this.tilePrintTimes.put(CORNER_ABOVE_TO_LEFT_TRACE, 13);
+
+        // Circuit start
+        for(int col = 0; col < cols; col++) {
+            if(map[0][col] != OBSTRUCTION) {
+                this.start = new Vector2(col, 0);
+                break;
+            }
+        }
 
         // Subsets for translation maps
         Set<Character> vSet = Set.of(VERTICAL_TRACE);
@@ -155,37 +165,37 @@ public class PeacefulParlor {
     public long solveB() {
         // Para resolver la parte 2 del problema, habría que partir de la solución de la parte 1.
         deduce();
-
-        // Ahora habría que buscar los caminos de cada tile dañado y ver si hay un camino que conecte todos los tiles dañados
-        // en un bucle cerrado.
-
-        // En cada una de las casillas restantes, hay una y solo una posible solución válida entre: [F,7,L,J,|,-].
-        // Posible algoritmo de backtracking:
-        // 1. Para cada tile dañado, obtener los candidatos posibles usando getCandidates(row, col)
-        // 2. Aplicar backtracking para probar cada candidato y ver si se puede formar un bucle cerrado que conecte todos los tiles dañados.
-
-        // Diviendo el problema en dos partes:
-        // 1. Necesito una función que verifique si hay un bucle cerrado en el mapa actual.
-        // 2. Necesito una función que pruebe cada candidato para cada tile dañado y verifique si se puede formar un bucle cerrado.
-        // 3. Una función para escoger el punto de inicio.
-
-        Set<Vector2> damagedPositions = findDamagedPositions();
-
-        // Análisis de input:
-        // - 17 elementos en el sample.
-        // - 32 elementos en el sample larger.
-        // - 1932 elementos en el input.
-
-        // En el peor de los casos, cada elemento tendría que comprobar 6 candidatos, lo que nos daría un total de 6^1932 combinaciones posibles.
-        // Sin embargo, es posible que muchas veces haya únicamente 2-3 candidatos, reduciendo el número de combinaciones.
-        // Aún así, el número de combinaciones puede que sea demasiado grande para un algoritmo de backtracking simple.
-
-        // La función solución sigue siendo exactamente la misma
-        return calculateTotalPrintTime();
+        return backtrack(findDamagedPositions());
     }
 
-    private Set<Vector2> findDamagedPositions() {
-        Set<Vector2> damagedPositions = new HashSet<>();
+    private long backtrack(Queue<Vector2> damagedPositions) {
+
+        if(damagedPositions.isEmpty()) {
+            //System.out.println("Result: "+calculateTotalPrintTime());
+            //Array2DUtil.paint(map);
+            return calculateTotalPrintTime();
+        }
+
+        // Check current position
+        Vector2 currentPos = damagedPositions.poll();
+        int row = currentPos.getY();
+        int col = currentPos.getX();
+        Set<Character> candidates = getCandidates(row, col);
+
+        long result = Long.MAX_VALUE;
+        for(char candidate : candidates) {
+            map[row][col] = candidate;
+            result = Math.min(result, backtrack(damagedPositions));
+            map[row][col] = DAMAGED;
+        }
+
+        // Backtrack
+        damagedPositions.add(currentPos);
+        return result;
+   }
+
+    private Queue<Vector2> findDamagedPositions() {
+        Queue<Vector2> damagedPositions = new ArrayDeque<>();
         for(int row = 0; row < rows; row++) {
             for(int col = 0; col < cols; col++) {
                 if(map[row][col] == DAMAGED) {
@@ -262,6 +272,10 @@ public class PeacefulParlor {
         return (row >= 0 && row < rows && col >= 0 && col < cols);
     }
 
+    private boolean isValidCycle() {
+
+        return false;
+    }
 
     /**
      * Builds hash string based on the adjacent tiles, using OBSTRUCTION for out-of-bounds positions

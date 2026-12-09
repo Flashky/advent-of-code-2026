@@ -84,6 +84,22 @@ class Day09Test {
 
 	}
 
+
+	@Test
+	@Order(1)
+	@Tag(TestTag.PART_1)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName(TestDisplayName.PART_2_SINGLE_SAMPLE)
+	void part2SampleSingleTest() {
+
+		// Read input file
+		char[][] inputs = Input.read2DCharArray(INPUT_FOLDER, TestFilename.SAMPLE_SINGLE_FILE);
+		PeacefulParlor peacefulParlor = new PeacefulParlor(inputs);
+
+		assertEquals(50104L,peacefulParlor.solveB());
+	}
+
+
 	@Test
 	@Order(5)
 	@Tag(TestTag.PART_2)
@@ -124,7 +140,7 @@ class Day09Test {
 		PeacefulParlor peacefulParlor = new PeacefulParlor(inputs);
 
 		println("Solution: "+peacefulParlor.solveB());
-		assertEquals(0L,0L);
+		assertEquals(0L, 0L);
 
 	}
 

@@ -27,7 +27,7 @@ public class Array2DUtil {
 
         println();
         for (char[] chars : map) {
-            println(chars);
+            System.out.println(chars);
         }
         println();
 

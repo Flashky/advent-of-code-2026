@@ -40,4 +40,5 @@ public final class TestDisplayName {
 	public static final String PART_2_DEBUG = "Part 2 - Debug";
 
 	public static final String PART_1_SINGLE_SAMPLE = "Part 1 - Single sample data";
+	public static final String PART_2_SINGLE_SAMPLE = "Part 2 - Single sample data";
 }
