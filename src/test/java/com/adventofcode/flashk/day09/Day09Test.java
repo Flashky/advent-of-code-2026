@@ -80,8 +80,7 @@ class Day09Test {
 		char[][] inputs = Input.read2DCharArray(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		PeacefulParlor peacefulParlor = new PeacefulParlor(inputs);
 
-		println("Solution: "+peacefulParlor.solveA());
-		assertEquals(0L,0L);
+		assertEquals(7906983895L,peacefulParlor.solveA());
 
 	}
 

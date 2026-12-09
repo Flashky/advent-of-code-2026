@@ -4,6 +4,7 @@ import static java.lang.IO.println;
 
 import module java.base;
 import com.adventofcode.flashk.common.Vector2;
+import org.apache.commons.collections4.CollectionUtils;
 
 public class PeacefulParlor {
 
@@ -16,13 +17,20 @@ public class PeacefulParlor {
     private static final char CORNER_ABOVE_TO_RIGHT_TRACE = 'L';
     private static final char CORNER_ABOVE_TO_LEFT_TRACE = 'J';
 
-    /*
-    private final Set<Vector2> directions = Set.of(Vector2.right(), Vector2.left(),
-            Vector2.up(), Vector2.down(),
-            Vector2.upLeft(), Vector2.upRight(),
-            Vector2.downLeft(), Vector2.downRight());
-*/
+    /*private final Set<Character> leftSideTraces = Set.of(HORIZONTAL_TRACE, CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE);
+    private final Set<Character> rightSideTraces = Set.of(HORIZONTAL_TRACE, CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
+    private final Set<Character> topSideTraces = Set.of(VERTICAL_TRACE, CORNER_ABOVE_TO_LEFT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
+    private final Set<Character> bottomSideTraces = Set.of(VERTICAL_TRACE, CORNER_BELOW_TO_LEFT_TRACE, CORNER_BELOW_TO_RIGHT_TRACE);
+
+
+    private final Set<Character> cornerTraces = Set.of(CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE,
+            CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
+
     private final Map<Character,Set<Vector2>> tracesDirections = new HashMap<>();
+*/
+
+    private final Map<Character, Map<Character, Set<Character>>> leftRightMap = new HashMap<>();
+    private final Map<Character, Map<Character, Set<Character>>> topBottomMap = new HashMap<>();
 
     private final char[][] map;
     private final int rows;
@@ -30,9 +38,12 @@ public class PeacefulParlor {
     private final Map<Character,Integer> tilePrintTimes = new HashMap<>();
 
     public PeacefulParlor(char[][] input) {
+        // Map
         this.map = input;
         this.rows = input.length;
         this.cols = input[0].length;
+
+        // Times
         this.tilePrintTimes.put(VERTICAL_TRACE, 2);
         this.tilePrintTimes.put(HORIZONTAL_TRACE, 3);
         this.tilePrintTimes.put(CORNER_BELOW_TO_RIGHT_TRACE, 5);
@@ -40,13 +51,114 @@ public class PeacefulParlor {
         this.tilePrintTimes.put(CORNER_ABOVE_TO_RIGHT_TRACE, 11);
         this.tilePrintTimes.put(CORNER_ABOVE_TO_LEFT_TRACE, 13);
 
-        // Directions
-        this.tracesDirections.put(VERTICAL_TRACE, Set.of(Vector2.up(), Vector2.down()));
-        this.tracesDirections.put(HORIZONTAL_TRACE, Set.of(Vector2.left(), Vector2.right()));
-        this.tracesDirections.put(CORNER_BELOW_TO_RIGHT_TRACE, Set.of(Vector2.up(), Vector2.right()));
-        this.tracesDirections.put(CORNER_BELOW_TO_LEFT_TRACE, Set.of(Vector2.up(), Vector2.left()));
-        this.tracesDirections.put(CORNER_ABOVE_TO_RIGHT_TRACE, Set.of(Vector2.down(), Vector2.right()));
-        this.tracesDirections.put(CORNER_ABOVE_TO_LEFT_TRACE, Set.of(Vector2.down(), Vector2.left()));
+        // Subsets for translation maps
+        Set<Character> vSet = Set.of(VERTICAL_TRACE);
+        Set<Character> hSet = Set.of(HORIZONTAL_TRACE);
+
+        Set<Character> flSet = Set.of(CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE);
+        Set<Character> j7Set = Set.of(CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE);
+        Set<Character> f7Set = Set.of(CORNER_BELOW_TO_RIGHT_TRACE, CORNER_BELOW_TO_LEFT_TRACE);
+        Set<Character> ljSet = Set.of(CORNER_ABOVE_TO_RIGHT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE);
+
+        Set<Character> flvSet = Set.of(CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE, VERTICAL_TRACE);
+        Set<Character> j7hSet = Set.of(CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE, HORIZONTAL_TRACE);
+        Set<Character> j7vMap = Set.of(CORNER_BELOW_TO_LEFT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE, VERTICAL_TRACE);
+        Set<Character> flhMap = Set.of(CORNER_BELOW_TO_RIGHT_TRACE, CORNER_ABOVE_TO_RIGHT_TRACE, HORIZONTAL_TRACE);
+        Set<Character> f7hSet = Set.of(CORNER_BELOW_TO_RIGHT_TRACE, CORNER_BELOW_TO_LEFT_TRACE, HORIZONTAL_TRACE);
+        Set<Character> ljvSet = Set.of(CORNER_ABOVE_TO_RIGHT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE, VERTICAL_TRACE);
+        Set<Character> ljhSet = Set.of(CORNER_ABOVE_TO_RIGHT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE, HORIZONTAL_TRACE);
+        Set<Character> f7vSet = Set.of(CORNER_BELOW_TO_RIGHT_TRACE, CORNER_BELOW_TO_LEFT_TRACE, VERTICAL_TRACE);
+
+        Set<Character> allSet = Set.of(VERTICAL_TRACE, HORIZONTAL_TRACE,
+                CORNER_BELOW_TO_RIGHT_TRACE, CORNER_BELOW_TO_LEFT_TRACE,
+                CORNER_ABOVE_TO_RIGHT_TRACE, CORNER_ABOVE_TO_LEFT_TRACE);
+
+        // Map for {|}, {F,L} and {F,L,|} subsets
+        Map<Character, Set<Character>> flvMap = new HashMap<>();
+        flvMap.put(OBSTRUCTION, vSet);
+        flvMap.put(HORIZONTAL_TRACE, flSet);
+        flvMap.put(VERTICAL_TRACE, vSet);
+        flvMap.put(CORNER_BELOW_TO_RIGHT_TRACE, vSet);
+        flvMap.put(CORNER_BELOW_TO_LEFT_TRACE, flSet);
+        flvMap.put(CORNER_ABOVE_TO_RIGHT_TRACE, vSet);
+        flvMap.put(CORNER_ABOVE_TO_LEFT_TRACE, flSet);
+        flvMap.put(DAMAGED, flvSet);
+
+        // Map for {-}, {7,J}, and {7,J,-} subsets
+        Map<Character, Set<Character>> j7Map = new HashMap<>();
+        j7Map.put(OBSTRUCTION, j7Set);
+        j7Map.put(HORIZONTAL_TRACE, hSet);
+        j7Map.put(VERTICAL_TRACE, j7Set);
+        j7Map.put(CORNER_BELOW_TO_RIGHT_TRACE, j7Set);
+        j7Map.put(CORNER_BELOW_TO_LEFT_TRACE, hSet);
+        j7Map.put(CORNER_ABOVE_TO_RIGHT_TRACE, j7Set);
+        j7Map.put(CORNER_ABOVE_TO_LEFT_TRACE, hSet);
+        j7Map.put(DAMAGED, j7hSet);
+
+        // Map for {7,J,|}, {F,L,-}, and {F,L,7,J,|,-} subsets
+        Map<Character, Set<Character>> leftRightDamagedMap = new HashMap<>();
+        leftRightDamagedMap.put(OBSTRUCTION, j7vMap);
+        leftRightDamagedMap.put(HORIZONTAL_TRACE, flhMap);
+        leftRightDamagedMap.put(VERTICAL_TRACE, j7vMap);
+        leftRightDamagedMap.put(CORNER_BELOW_TO_RIGHT_TRACE, j7vMap);
+        leftRightDamagedMap.put(CORNER_BELOW_TO_LEFT_TRACE, flhMap);
+        leftRightDamagedMap.put(CORNER_ABOVE_TO_RIGHT_TRACE, j7vMap);
+        leftRightDamagedMap.put(CORNER_ABOVE_TO_LEFT_TRACE, flhMap);
+        leftRightDamagedMap.put(DAMAGED, allSet);
+
+        // Map for  {-} , {F,7} and {F,7,-} and subsets
+        Map<Character, Set<Character>> f7Map = new HashMap<>();
+        f7Map.put(OBSTRUCTION, hSet);
+        f7Map.put(HORIZONTAL_TRACE, hSet);
+        f7Map.put(VERTICAL_TRACE, f7Set);
+        f7Map.put(CORNER_BELOW_TO_RIGHT_TRACE, hSet);
+        f7Map.put(CORNER_BELOW_TO_LEFT_TRACE, hSet);
+        f7Map.put(CORNER_ABOVE_TO_RIGHT_TRACE, f7Set);
+        f7Map.put(CORNER_ABOVE_TO_LEFT_TRACE, f7Set);
+        f7Map.put(DAMAGED, f7hSet);
+
+        // Map for {|}, {L,J} and {L,J,V} subsets
+        Map<Character, Set<Character>> ljvMap = new HashMap<>();
+        ljvMap.put(OBSTRUCTION, ljSet);
+        ljvMap.put(HORIZONTAL_TRACE, ljSet);
+        ljvMap.put(VERTICAL_TRACE, vSet);
+        ljvMap.put(CORNER_BELOW_TO_RIGHT_TRACE, ljSet);
+        ljvMap.put(CORNER_BELOW_TO_LEFT_TRACE, ljSet);
+        ljvMap.put(CORNER_ABOVE_TO_RIGHT_TRACE, vSet);
+        ljvMap.put(CORNER_ABOVE_TO_LEFT_TRACE, vSet);
+        ljvMap.put(DAMAGED, ljvSet);
+
+        // Map for {L,J,-}, {F,7,|}, and {F,L,7,J,|,-} subsets
+        Map<Character, Set<Character>> topBottomDamagedMap = new HashMap<>();
+        topBottomDamagedMap.put(OBSTRUCTION, ljhSet);
+        topBottomDamagedMap.put(HORIZONTAL_TRACE, ljhSet);
+        topBottomDamagedMap.put(VERTICAL_TRACE, f7vSet);
+        topBottomDamagedMap.put(CORNER_BELOW_TO_RIGHT_TRACE, ljhSet);
+        topBottomDamagedMap.put(CORNER_BELOW_TO_LEFT_TRACE, ljhSet);
+        topBottomDamagedMap.put(CORNER_ABOVE_TO_RIGHT_TRACE, f7vSet);
+        topBottomDamagedMap.put(CORNER_ABOVE_TO_LEFT_TRACE, f7vSet);
+        topBottomDamagedMap.put(DAMAGED, allSet);
+
+        // Map for left-right translation
+        leftRightMap.put(OBSTRUCTION, flvMap);
+        leftRightMap.put(HORIZONTAL_TRACE, j7Map);
+        leftRightMap.put(VERTICAL_TRACE, flvMap);
+        leftRightMap.put(CORNER_BELOW_TO_RIGHT_TRACE, j7Map);
+        leftRightMap.put(CORNER_BELOW_TO_LEFT_TRACE, flvMap);
+        leftRightMap.put(CORNER_ABOVE_TO_RIGHT_TRACE, j7Map);
+        leftRightMap.put(CORNER_ABOVE_TO_LEFT_TRACE, flvMap);
+        leftRightMap.put(DAMAGED, leftRightDamagedMap);
+
+        // Map for top-bottom translation
+        topBottomMap.put(OBSTRUCTION, f7Map);
+        topBottomMap.put(HORIZONTAL_TRACE, f7Map);
+        topBottomMap.put(VERTICAL_TRACE, ljvMap);
+        topBottomMap.put(CORNER_BELOW_TO_RIGHT_TRACE, ljvMap);
+        topBottomMap.put(CORNER_BELOW_TO_LEFT_TRACE, ljvMap);
+        topBottomMap.put(CORNER_ABOVE_TO_RIGHT_TRACE, f7Map);
+        topBottomMap.put(CORNER_ABOVE_TO_LEFT_TRACE, f7Map);
+        topBottomMap.put(DAMAGED, topBottomDamagedMap);
+
     }
 
     public long solveA() {
@@ -63,7 +175,14 @@ public class PeacefulParlor {
             // Algoritmo de búsqueda de traces - Si encuentra una hay que poner mapHasModified = true
             for(int row = 0; row < rows; row++) {
                 for (int col = 0; col < cols; col++) {
-                    mapHasModified = mapHasModified || deduce(row, col);
+                    if(map[row][col] == DAMAGED) {
+                        Set<Character> candidates = getCandidates(row, col);
+                        if(candidates.size() == 1) {
+                            map[row][col] = candidates.stream().findFirst().get();
+                            mapHasModified = true;
+                        }
+                    }
+
                 }
             }
 
@@ -71,71 +190,26 @@ public class PeacefulParlor {
 
     }
 
-    private boolean deduce(int row, int col) {
-        if (map[row][col] != DAMAGED) {
-            return false;
-        }
-        Vector2 tilePos = new Vector2(col, row);
+    private Set<Character> getCandidates(int row, int col) {
 
-        Set<Character> candidates = initializeCandidates(row, col);
+        int leftCol = col - 1;
+        int rightCol = col + 1;
+        int topRow = row - 1;
+        int bottomRow = row + 1;
 
-        // Remove not valid positions because obstructions or out of bounds
-        Iterator<Character> candidatesIterator = candidates.iterator();
-        while(candidatesIterator.hasNext()) {
-            char candidate = candidatesIterator.next();
-            Set<Vector2> directions = tracesDirections.get(candidate);
-            for (Vector2 direction : directions) {
-                Vector2 otherTilePos = Vector2.transform(tilePos, direction);
-                if (!isInbounds(otherTilePos) || map[otherTilePos.getY()][otherTilePos.getX()] == OBSTRUCTION) {
-                    candidatesIterator.remove();
-                }
-            }
-        }
+        Character leftSearch = (isInbounds(row, leftCol)) ? map[row][leftCol] : OBSTRUCTION;
+        Character rightSearch = (isInbounds(row, rightCol)) ? map[row][rightCol] : OBSTRUCTION;
+        Character topSearch = (isInbounds(topRow, col)) ? map[topRow][col] : OBSTRUCTION;
+        Character bottomSearch = (isInbounds(bottomRow, col)) ? map[bottomRow][col] : OBSTRUCTION;
 
+        Set<Character> leftRightCandidates = leftRightMap.get(leftSearch).getOrDefault(rightSearch, Collections.emptySet());
+        Set<Character> topBottomCandidates = topBottomMap.get(topSearch).getOrDefault(bottomSearch, Collections.emptySet());
 
-
-        if(candidates.size() == 1) {
-            map[row][col] = candidates.stream().findFirst().get();
-            return true;
-        }
-
-        return false;
+        Set<Character> intersection = CollectionUtils.intersection(leftRightCandidates, topBottomCandidates).stream().collect(Collectors.toSet());
+        return intersection;
 
     }
 
-    private Set<Character> initializeCandidates(int row, int col) {
-        Set<Character> candidates = new HashSet<>();
-        candidates.add(VERTICAL_TRACE);
-        candidates.add(HORIZONTAL_TRACE);
-        candidates.add(CORNER_BELOW_TO_LEFT_TRACE);
-        candidates.add(CORNER_BELOW_TO_RIGHT_TRACE);
-        candidates.add(CORNER_ABOVE_TO_LEFT_TRACE);
-        candidates.add(CORNER_ABOVE_TO_RIGHT_TRACE);
-
-        // Filter horizontal
-        if(col == 0) {
-            candidates.remove(HORIZONTAL_TRACE);
-            candidates.remove(CORNER_BELOW_TO_LEFT_TRACE);
-            candidates.remove(CORNER_ABOVE_TO_LEFT_TRACE);
-        } else if(col+1 == cols) {
-            candidates.remove(HORIZONTAL_TRACE);
-            candidates.remove(CORNER_BELOW_TO_RIGHT_TRACE);
-            candidates.remove(CORNER_ABOVE_TO_RIGHT_TRACE);
-        }
-
-        // Filter vertical
-        if(row == 0) {
-            candidates.remove(VERTICAL_TRACE);
-            candidates.remove(CORNER_ABOVE_TO_RIGHT_TRACE);
-            candidates.remove(CORNER_ABOVE_TO_LEFT_TRACE);
-        } else if(row+1 == rows) {
-            candidates.remove(VERTICAL_TRACE);
-            candidates.remove(CORNER_BELOW_TO_RIGHT_TRACE);
-            candidates.remove(CORNER_BELOW_TO_LEFT_TRACE);
-        }
-
-        return candidates;
-    }
 
     private long calculateTotalPrintTime() {
         long result = 0;
@@ -179,5 +253,44 @@ public class PeacefulParlor {
     }
 
 
+    /**
+     * Builds hash string based on the adjacent tiles, using OBSTRUCTION for out-of-bounds positions
+     * @param row tile row
+     * @param col tile column
+     * @return hash string
+     */
+    private String generateHash(int row, int col) {
 
+        String left;
+        String right;
+        String top;
+        String bottom;
+
+        // Left-right
+        if(col == 0) {
+            left = String.valueOf(OBSTRUCTION);
+            right = String.valueOf(map[row][col+1]);
+        } else if(col+1 == cols) {
+            left = String.valueOf(map[row][col-1]);
+            right = String.valueOf(OBSTRUCTION);
+        } else {
+            left = String.valueOf(map[row][col-1]);
+            right = String.valueOf(map[row][col+1]);
+        }
+
+        if(row == 0) {
+            top = String.valueOf(OBSTRUCTION);
+            bottom = String.valueOf(map[row+1][col]);
+        } else if(row+1 == rows){
+            top = String.valueOf(map[row-1][col]);
+            bottom = String.valueOf(OBSTRUCTION);
+        } else {
+            top = String.valueOf(map[row-1][col]);
+            bottom = String.valueOf(map[row+1][col]);
+        }
+
+        return left + right + top + bottom;
+
+    }
 }
+
