@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_10)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day10Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_10;
@@ -35,8 +34,9 @@ class Day10Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		IcyExpanse icyExpanse = new IcyExpanse(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals(48384L,icyExpanse.solveA());
 	}
 
 	@Test
@@ -48,9 +48,9 @@ class Day10Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		IcyExpanse icyExpanse = new IcyExpanse(inputs);
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(63951003648L,icyExpanse.solveA());
 
 	}
 
