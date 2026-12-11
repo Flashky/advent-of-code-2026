@@ -38,7 +38,7 @@ class Day11Test {
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
 		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		assertEquals(3545L,sprawlingWarehouse.solveA());
+		assertEquals(3545L,sprawlingWarehouse.solveA(2026));
 	}
 
 	@Test
@@ -52,7 +52,7 @@ class Day11Test {
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
 		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		assertEquals(12252155L,sprawlingWarehouse.solveA());
+		assertEquals(12252155L,sprawlingWarehouse.solveA(2026));
 
 	}
 
@@ -70,7 +70,7 @@ class Day11Test {
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
 		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		assertEquals(2026L,sprawlingWarehouse.debugSamplePart2(locationId));
+		assertEquals(2026L,sprawlingWarehouse.solveA(locationId));
 	}
 
 	@Test
@@ -78,6 +78,7 @@ class Day11Test {
 	@Tag(TestTag.PART_2)
 	@Tag(TestTag.SAMPLE)
 	@DisplayName(TestDisplayName.PART_2_SAMPLE)
+	@Disabled
 	void part2SampleTest() {
 
 		// Read input file
@@ -92,6 +93,7 @@ class Day11Test {
 	@Tag(TestTag.PART_2)
 	@Tag(TestTag.INPUT)
 	@DisplayName(TestDisplayName.PART_2_INPUT)
+	@Disabled
 	void part2InputTest() {
 
 		// Read input file

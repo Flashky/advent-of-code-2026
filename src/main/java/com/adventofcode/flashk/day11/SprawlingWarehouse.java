@@ -12,8 +12,8 @@ public class SprawlingWarehouse {
         instructions = inputs.stream().map(Instruction::new).toList();
     }
 
-    public long solveA() {
-        long acc = 2026;
+    public long solveA(long initialValue) {
+        long acc = initialValue;
         for(Instruction instruction : instructions) {
             acc = instruction.execute(acc);
         }
@@ -21,15 +21,23 @@ public class SprawlingWarehouse {
     }
 
     public long solveB() {
-        return 0L;
-    }
 
-    public long debugSamplePart2(long locationId) {
-        long acc = locationId;
-        for(Instruction instruction : instructions) {
-            acc = instruction.execute(acc);
+        long result = 0L;
+        for(int i = Integer.MIN_VALUE; i < Integer.MAX_VALUE; i++) {
+            long instructionsResult = solveA(i);
+            if(instructionsResult == 2026) {
+                result++;
+            }
+
         }
-        return acc;
+
+        // Solve last case separately
+        long instructionsResult = solveA(Integer.MAX_VALUE);
+        if(instructionsResult == 2026) {
+            result++;
+        }
+
+        return result;
     }
 
 
