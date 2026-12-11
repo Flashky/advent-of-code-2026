@@ -15,13 +15,14 @@ import com.adventofcode.flashk.common.test.constants.TestFilename;
 import com.adventofcode.flashk.common.test.constants.TestFolder;
 import com.adventofcode.flashk.common.test.constants.TestTag;
 import com.adventofcode.flashk.common.test.utils.Input;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static java.lang.IO.println;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName(TestDisplayName.DAY_11)
 @TestMethodOrder(OrderAnnotation.class)
-@Disabled // TODO Remove comment when implemented
 class Day11Test {
 
 	private static final String INPUT_FOLDER = TestFolder.DAY_11;
@@ -35,8 +36,9 @@ class Day11Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals(3545L,sprawlingWarehouse.solveA());
 	}
 
 	@Test
@@ -48,10 +50,27 @@ class Day11Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		println("Solution: ");
-		assertEquals(0L,0L);
+		assertEquals(12252155L,sprawlingWarehouse.solveA());
 
+	}
+
+	@ParameterizedTest
+	@Order(3)
+	@Tag(TestTag.PART_2)
+	@Tag(TestTag.SAMPLE)
+	@DisplayName(TestDisplayName.PART_2_DEBUG)
+	@ValueSource(longs = {412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
+			448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,
+			478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507})
+	void part2SampleDebugTest(long locationId) {
+
+		// Read input file
+		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
+
+		assertEquals(2026L,sprawlingWarehouse.debugSamplePart2(locationId));
 	}
 
 	@Test
@@ -63,8 +82,9 @@ class Day11Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.SAMPLE_FILE);
+		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		assertEquals(0L,0L);
+		assertEquals(40L,sprawlingWarehouse.solveB());
 	}
 
 	@Test
@@ -76,10 +96,12 @@ class Day11Test {
 
 		// Read input file
 		List<String> inputs = Input.readStringLines(INPUT_FOLDER, TestFilename.INPUT_FILE);
+		SprawlingWarehouse sprawlingWarehouse = new SprawlingWarehouse(inputs);
 
-		println("Solution: ");
+		println("Solution: "+sprawlingWarehouse.solveB());
 		assertEquals(0L,0L);
 
 	}
+
 
 }
